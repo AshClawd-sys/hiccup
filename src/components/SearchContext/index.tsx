@@ -7,6 +7,7 @@ export interface SearchResult {
   searchText: string
   name: string
   url: string
+  description?: string
 }
 
 interface ISearchContext {

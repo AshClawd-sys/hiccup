@@ -136,7 +136,7 @@ const SearchBar = () => {
               <span className={styles.provider}>{name}</span> {searchTerm}
             </a>
           ))}
-        {results.map(({ name, url, featured, link }, index) => (
+        {results.map(({ name, url, featured, link, description }, index) => (
           <a
             key={index}
             href={url}
@@ -151,6 +151,9 @@ const SearchBar = () => {
             )}
             {name}
             <span className={styles.url}>{url}</span>
+            {description && (
+              <span className={styles.description}>{description}</span>
+            )}
           </a>
         ))}
       </div>

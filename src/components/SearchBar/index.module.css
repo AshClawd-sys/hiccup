@@ -53,6 +53,16 @@
   font-size: 0.8em;
 }
 
+.description {
+  display: block;
+  margin-top: 5px;
+  color: var(--theme-color-disabled);
+  font-size: 0.85em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
 .search-container > button,
 .search-icon {
   position: absolute;

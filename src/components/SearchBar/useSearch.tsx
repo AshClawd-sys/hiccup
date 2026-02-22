@@ -12,11 +12,12 @@ const useSearch = (searchTerm: string, config?: ConfigEntity) => {
     if (config && config.featured) {
       list.push(
         ...config.featured.map((link, index) => {
-          const { name, link: url, tags } = link
+          const { name, link: url, tags, description, desc } = link
           return {
             featured: true,
             link,
-            searchText: [name, url, tags].join(' '),
+            description: description || desc,
+            searchText: [name, url, tags, description, desc].join(' '),
             name,
             url,
           }
@@ -28,12 +29,13 @@ const useSearch = (searchTerm: string, config?: ConfigEntity) => {
     if (config?.categories) {
       config.categories.forEach((category, categoryIndex) => {
         category.links.forEach((link, linkIndex) => {
-          const { name, link: url, tags } = link
+          const { name, link: url, tags, description, desc } = link
 
           list.push({
             featured: false,
             link,
-            searchText: [name, url, tags].join(' '),
+            description: description || desc,
+            searchText: [name, url, tags, description, desc].join(' '),
             name,
             url,
           })

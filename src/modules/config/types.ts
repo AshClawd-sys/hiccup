@@ -11,6 +11,14 @@ export interface LinksEntity {
   link: string
   tags?: string
   /**
+   * Optional longer text for a bookmark, used in search results.
+   */
+  description?: string
+  /**
+   * Backward-compatible alias used by some configs.
+   */
+  desc?: string
+  /**
    * Where should the link open?
    * Defaults to `_blank` to preserve existing behaviour.
    */
